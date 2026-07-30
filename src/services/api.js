@@ -3,13 +3,14 @@
  * ---------------------------------------------------------------------------
  * Cliente HTTP unico para todo o frontend. Centraliza:
  *  - a base URL da API ("/api", resolvida via proxy do Vite em dev)
+ *    ou a URL de produção em VITE_API_URL.
  *  - o anexo automatico do token JWT (Authorization: Bearer ...) quando
  *    existir um usuario logado (lido do localStorage)
  *  - o tratamento padrao de erros (lanca uma Error com a mensagem vinda do
  *    backend, para os componentes exibirem no formulario)
  * ---------------------------------------------------------------------------
  */
-const BASE_URL = '/api';
+const BASE_URL = import.meta.env.VITE_API_URL || '/api';
 
 function getToken() {
   return localStorage.getItem('cineplatform_token');
