@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ajustes globais simples fora do escopo de "utility classes" do Tailwind */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #E50914 #141414;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-display {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* Esconde a barra de rolagem das fileiras de posters mas mantem o scroll funcional */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
