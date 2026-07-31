@@ -10,8 +10,15 @@
  *    backend, para os componentes exibirem no formulario)
  * ---------------------------------------------------------------------------
  */
-console.log('API BASE_URL', import.meta.env.VITE_API_URL);
-const BASE_URL = import.meta.env.VITE_API_URL || '/api';
+
+function getBaseUrl() {
+  const apiUrl = import.meta.env.VITE_API_URL;
+  if (!apiUrl) return '/api';
+  const normalized = apiUrl.replace(/\/+$|^\s+|\s+$/g, '');
+  return normalized.endsWith('/api') ? normalized : `${normalized}/api`;
+}
+
+const BASE_URL = getBaseUrl();
 
 function getToken() {
   return localStorage.getItem('cineplatform_token');
